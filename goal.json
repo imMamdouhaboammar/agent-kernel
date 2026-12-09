@@ -137,6 +137,41 @@
       "reason": "new",
       "status": "done"
     },
+    "filter_impl": {
+      "attempt": 1,
+      "correction_runs": 0,
+      "findings": [],
+      "finished_at": "2026-12-09T10:35:43Z",
+      "fp_parts": {
+        "code": "v1:sha256:3d2fc59baf2f02c827ae30acaf71034c97d98f25bbaacd2b32b0545802c28f91",
+        "doc": "v1:blob:e4864bf1916423116379296047c5cc3b024f34e9",
+        "review": "v1:sha256:cd893f36c4ef6aabbab80c4b70230c08f750937ad778aac94882c1d2c8846d4e"
+      },
+      "holder": "ci:filter_impl-c10-0",
+      "input_fp": "v1:sha256:3ddd79e0049e813b91bb8e66992834855362d42436619ea13ab12ac884917e35",
+      "ok": true,
+      "output": {
+        "doc": {
+          "blob": "cc696ef6e1d55fa00a2b09a5adb9e96e0bc4cd0b",
+          "path": ".zzzops/reviews/g1/filter_impl-1.md"
+        },
+        "files_changed": [],
+        "metrics": {
+          "completion_tokens": 2137,
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "prompt_tokens": 50554,
+          "tokens_per_sec": 48,
+          "tool_calls": 11,
+          "total_ms": 44257
+        },
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "summary": "All lenses pass: the README.md \"Automation\" section exists before the final \"License\" section, names zzzzops, and links to ./.github/workflows/zzzzops.yml; docs:check passes (37 local links resolved, documentation contracts OK). No lens findings/candidates were submitted, so nothing reopens the work. 0 notes; verdicts is empty.",
+        "turns": 7,
+        "verdicts": {}
+      },
+      "reason": "new",
+      "status": "done"
+    },
     "implement": {
       "attempt": 1,
       "correction_runs": 0,
