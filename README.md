@@ -486,6 +486,10 @@ npm run verify:release
 npm run docs:check
 ```
 
+## Automation
+
+Repository goals are tracked and driven by the [zzzzops GitHub Actions workflow](.github/workflows/zzzzops.yml). It runs on opened and reopened issues and pull requests and on issue comments, executes the tracked goal lifecycle under `.zzzops/` (design, review, implement, tests, integration, merge), and is configured by `.zzzops/POLICY.json` and `.zzzops/workflow.json`. The workflow ignores the `zzzzops[bot]` actor, runs on `ubuntu-latest`, and has a 120-minute timeout.
+
 ---
 
 ## License
