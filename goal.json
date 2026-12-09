@@ -185,18 +185,18 @@
       "status": "done"
     },
     "run_tests": {
-      "attempt": 1,
+      "attempt": 2,
       "findings": [],
-      "finished_at": "2026-12-09T14:40:20Z",
+      "finished_at": "2026-12-09T14:53:09Z",
       "fp_parts": {
-        "code": "v1:sha256:6851b56f3faeee450ca2f78f0cd1dd6dba0804abb80d022e290c55814ffc3bc6"
+        "code": "v1:sha256:691fb15a8bcf38db52743cc2c691ab1986cc7fffabd186852e4739efc4455b37"
       },
-      "holder": "ci:op-c4-0",
-      "input_fp": "v1:sha256:01b6447c76e175994c3e22f7e152448e8a05a525cb5e2ced2add816b116ffdf3",
+      "holder": "ci:op-c9-0",
+      "input_fp": "v1:sha256:9ffda5fb2b0427e9a036147a37020b6b0fb77df9a987aab9c7c0335b3226f9ac",
       "ok": true,
       "output": {
         "result": {
-          "code_tree": "6275fac37e2b4065f2834a71d0a021dd533e3087",
+          "code_tree": "f2a323641ae91d2105178e8900202bbc4317d84d",
           "commands": [],
           "commands_passed": true,
           "passed": true,
@@ -207,23 +207,26 @@
               "bin/agent-kernel-env-vault.mjs",
               "dist/env-vault.mjs",
               "dist/env-vault/accounts.mjs",
+              "docs/ARCHITECTURE_NOW.md",
+              "docs/COMMAND_REFERENCE.md",
+              "docs/ENVIRONMENT_VAULT.md",
               "src/env-vault.mjs",
               "src/env-vault/accounts.mjs",
               "test/env-vault-accounts.mjs",
               "test/smoke.mjs"
             ],
-            "code_tree": "6275fac37e2b4065f2834a71d0a021dd533e3087",
-            "elapsed_ms": 2,
+            "code_tree": "f2a323641ae91d2105178e8900202bbc4317d84d",
+            "elapsed_ms": 1,
             "passed": true,
             "root": "/home/runner/work/agent-kernel/agent-kernel/.zzzops/worktrees/g2",
             "scans": [
               {
-                "elapsed_ms": 2,
+                "elapsed_ms": 1,
                 "findings": [],
                 "kind": "secrets",
                 "name": "Builtin Secrets",
                 "not_checked": [],
-                "scanned": 7,
+                "scanned": 10,
                 "scanner": "builtin-secrets",
                 "state": "clean",
                 "version": "0.2.0"
@@ -267,7 +270,7 @@
                 "version": "missing"
               },
               {
-                "elapsed_ms": 1,
+                "elapsed_ms": 0,
                 "findings": [
                   {
                     "blocking": false,
@@ -310,13 +313,13 @@
             "total_findings": 1
           },
           "quality_passed": true,
-          "receipt_sha256": "061e0e07674d0d4d7f3644a34f6b1cd6955ffbfc9d7aec1ad7b3172b8679559f",
+          "receipt_sha256": "f4424858da765979ba370bf0b6c050023df2857be6b13ddf4e7161a162b99381",
           "test_cost": {
-            "total_ms": 11
+            "total_ms": 10
           }
         }
       },
-      "reason": "new",
+      "reason": "stale",
       "status": "done"
     }
   },
