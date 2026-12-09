@@ -364,19 +364,19 @@
       "status": "done"
     },
     "run_tests": {
-      "attempt": 3,
+      "attempt": 4,
       "findings": [],
-      "finished_at": "2026-12-09T11:13:09Z",
+      "finished_at": "2026-12-09T11:19:43Z",
       "fp_parts": {
-        "code": "v1:sha256:f6e73be88c67e7541eb90d9aed924e2870cde655eadc8271a0383f01eb4265b6",
+        "code": "v1:sha256:2430f5cdd8744c8a83d2200a54055d0ed67d242ceb3be471c56e08927753cd8d",
         "commands": "v1:sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
       },
-      "holder": "ci:op-c2-0",
-      "input_fp": "v1:sha256:9902e736cad38086c92cd0b95319c4f9d202d8c435682c0771861b5f6958f096",
+      "holder": "ci:op-c7-0",
+      "input_fp": "v1:sha256:4a2b535ed9c692e15a8bba82af5e0c8a42bccb44e366e3e0e546a8eb1ca97170",
       "ok": true,
       "output": {
         "result": {
-          "code_tree": "e03cfac7ff61098f4fdb9ae96b54419102d3020e",
+          "code_tree": "10c3653d9affc0d879307694298f1c76852f2b03",
           "commands": [],
           "commands_passed": true,
           "passed": true,
@@ -384,20 +384,21 @@
             "all_checked": false,
             "blocking_findings": 0,
             "changed_files": [
-              "README.md"
+              "README.md",
+              "test/ci-hardening.mjs"
             ],
-            "code_tree": "e03cfac7ff61098f4fdb9ae96b54419102d3020e",
-            "elapsed_ms": 2,
+            "code_tree": "10c3653d9affc0d879307694298f1c76852f2b03",
+            "elapsed_ms": 1,
             "passed": true,
             "root": "/home/runner/work/agent-kernel/agent-kernel/.zzzops/worktrees/g1",
             "scans": [
               {
-                "elapsed_ms": 2,
+                "elapsed_ms": 1,
                 "findings": [],
                 "kind": "secrets",
                 "name": "Builtin Secrets",
                 "not_checked": [],
-                "scanned": 1,
+                "scanned": 2,
                 "scanner": "builtin-secrets",
                 "state": "clean",
                 "version": "0.2.0"
@@ -428,23 +429,28 @@
                 "elapsed_ms": 0,
                 "findings": [],
                 "kind": "code",
-                "name": "code",
-                "not_checked": [],
+                "name": "opengrep",
+                "not_checked": [
+                  {
+                    "path": null,
+                    "reason": "opengrep binary not installed"
+                  }
+                ],
                 "scanned": 0,
                 "scanner": "opengrep",
-                "state": "not_needed",
-                "version": "n/a"
+                "state": "not_checked",
+                "version": "missing"
               },
               {
                 "elapsed_ms": 0,
                 "findings": [],
                 "kind": "health",
-                "name": "health",
+                "name": "Builtin Code Health",
                 "not_checked": [],
-                "scanned": 0,
-                "scanner": "qlty",
-                "state": "not_needed",
-                "version": "n/a"
+                "scanned": 1,
+                "scanner": "builtin-health",
+                "state": "clean",
+                "version": "0.2.0"
               },
               {
                 "elapsed_ms": 0,
@@ -466,9 +472,9 @@
             "total_findings": 0
           },
           "quality_passed": true,
-          "receipt_sha256": "2a534f189687fa040126466ec5865477f3e71c5b2b42155f7c64d47bd73a05a5",
+          "receipt_sha256": "1ad0426e2c0b0e8093f3d47bfe31ba3b7d5ca2da463353f98f400a8baadb528f",
           "test_cost": {
-            "total_ms": 14
+            "total_ms": 13
           }
         }
       },
