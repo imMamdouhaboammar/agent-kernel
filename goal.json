@@ -40,6 +40,41 @@
       },
       "reason": "new",
       "status": "done"
+    },
+    "review_design": {
+      "attempt": 1,
+      "correction_runs": 0,
+      "findings": [],
+      "finished_at": "2026-12-09T10:20:39Z",
+      "fp_parts": {
+        "doc": "v1:blob:e4864bf1916423116379296047c5cc3b024f34e9",
+        "spec": "v1:sha256:7e8cccc0fb30ade28c24d02ca3bb53867ef70e73bf06915459d7941526c7b9fc"
+      },
+      "holder": "ci:review_design-c1-0",
+      "input_fp": "v1:sha256:0041c082293b14f74e7de2ee82f613d4c443c9a3236b7c21a67497c4e16a61a5",
+      "ok": true,
+      "output": {
+        "decision": "approved",
+        "doc": {
+          "blob": "97b79b35ded9198b6c8d0e8051723c15422cdb55",
+          "path": ".zzzops/reviews/g1/review_design-1.md"
+        },
+        "findings": [],
+        "metrics": {
+          "completion_tokens": 3950,
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "prompt_tokens": 199187,
+          "tokens_per_sec": 91,
+          "tool_calls": 34,
+          "total_ms": 43615
+        },
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "scaffold_needed": false,
+        "summary": "Reached max turns (15)",
+        "turns": 15
+      },
+      "reason": "new",
+      "status": "done"
     }
   },
   "release": 1,
