@@ -138,38 +138,38 @@
       "status": "done"
     },
     "filter_impl": {
-      "attempt": 1,
+      "attempt": 2,
       "correction_runs": 0,
       "findings": [],
-      "finished_at": "2026-12-09T10:35:43Z",
+      "finished_at": "2026-12-09T11:00:58Z",
       "fp_parts": {
-        "code": "v1:sha256:3d2fc59baf2f02c827ae30acaf71034c97d98f25bbaacd2b32b0545802c28f91",
+        "code": "v1:sha256:62f2cc4dac888c62db629ae1f243f4415dbae29bff63b47eb0fb7f08ecf93312",
         "doc": "v1:blob:e4864bf1916423116379296047c5cc3b024f34e9",
-        "review": "v1:sha256:cd893f36c4ef6aabbab80c4b70230c08f750937ad778aac94882c1d2c8846d4e"
+        "review": "v1:sha256:b435c1508895c14afef4a407210248264f69826d7b17969998d255259a3bfa2e"
       },
-      "holder": "ci:filter_impl-c10-0",
-      "input_fp": "v1:sha256:3ddd79e0049e813b91bb8e66992834855362d42436619ea13ab12ac884917e35",
+      "holder": "ci:filter_impl-c4-0",
+      "input_fp": "v1:sha256:b0c9103ba880a7f8b88ec5ace3794c3ee459a8661b053ca6d894521a08b01e13",
       "ok": true,
       "output": {
         "doc": {
-          "blob": "cc696ef6e1d55fa00a2b09a5adb9e96e0bc4cd0b",
-          "path": ".zzzops/reviews/g1/filter_impl-1.md"
+          "blob": "b34335813e0cd8deb650a6d93c2054108657052f",
+          "path": ".zzzops/reviews/g1/filter_impl-2.md"
         },
         "files_changed": [],
         "metrics": {
-          "completion_tokens": 2137,
+          "completion_tokens": 1151,
           "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-          "prompt_tokens": 50554,
-          "tokens_per_sec": 48,
-          "tool_calls": 11,
-          "total_ms": 44257
+          "prompt_tokens": 11997,
+          "tokens_per_sec": 71,
+          "tool_calls": 8,
+          "total_ms": 16321
         },
         "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "summary": "All lenses pass: the README.md \"Automation\" section exists before the final \"License\" section, names zzzzops, and links to ./.github/workflows/zzzzops.yml; docs:check passes (37 local links resolved, documentation contracts OK). No lens findings/candidates were submitted, so nothing reopens the work. 0 notes; verdicts is empty.",
-        "turns": 7,
+        "summary": "All five lenses (compliance, correctness, missing, tests, craft) reviewed the README.md \"Automation\" section addition and returned \"Approved with no findings.\" There are no open lens findings/candidates, so no material finding reopens the work and there are zero notes. verdicts is an empty object.",
+        "turns": 5,
         "verdicts": {}
       },
-      "reason": "new",
+      "reason": "stale",
       "status": "done"
     },
     "implement": {
