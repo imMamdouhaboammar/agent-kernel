@@ -1,0 +1,6 @@
+worktrees/
+runtime/
+cache/
+memory/
+*.tmp
+*.lock
