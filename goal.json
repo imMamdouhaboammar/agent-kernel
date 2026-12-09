@@ -1,0 +1,18 @@
+{
+  "created_at": "2026-12-09T14:28:08Z",
+  "depends_on": [],
+  "graph": "fast",
+  "id": 2,
+  "links": {
+    "issue": 155
+  },
+  "priority": 0,
+  "records": {},
+  "release": 1,
+  "request_key": "gh-issue-155",
+  "schema": 1,
+  "skip": {},
+  "spec": "feat(env-vault): add service account email registry (set-account, get-account, list-accounts, remove-account)\n\n## Problem\nWhen linking third-party services (Supabase, Fly.io, Cloudflare, Stripe, GitHub App, Resend, etc.) to a project via `agent-kernel env`, there is currently no built-in way to record which account email owns each service for the project.\n\n## Requirements\n\n### 1. New storage module: `src/env-vault/accounts.mjs`\nImplement a clean, atomic service-account registry backed by Env Vault's storage helpers (`src/env-vault/common.mjs`, `src/env-vault/storage.mjs`):\n- Normalize and validate `service` names: lowercase alphanumeric with `.`, `_`, or `-` (`^[a-z0-9][a-z0-9._-]{0,63}$`). Reject empty strings, spaces, or path traversal (`..`, `/`, `\\`).\n- Validate `email`: trimmed, non-empty, contains single `@` with non-empty local part and domain containing `.` and no whitespace.\n- Store entries per-project in a dedicated JSON file (e.g. `accounts.json` under the project's vault directory) with atomic write semantics (`temp file + rename`) and deterministic key ordering.\n- Export functions:\n  - `setServiceAccount(projectRoot, service, email, opts)` -> returns `{ service, email, updatedAt, created }`\n  - `getServiceAccount(projectRoot, service, opts)` -> returns entry or `null`\n  - `listServiceAccounts(projectRoot, opts)` -> returns array sorted by `service`\n  - `removeServiceAccount(projectRoot, service, opts)` -> returns `{ service, removed: boolean }`\n\n### 2. CLI wiring: `src/env-vault.mjs` (and `src/cli.mjs` help text)\nAdd four subcommands under `agent-kernel env`:\n- `agent-kernel env set-account <service> <email> [project] [--json]`\n- `agent-kernel env get-account <service> [project] [--json]` (exits non-zero when not found)\n- `agent-kernel env list-accounts [project] [--json]`\n- `agent-kernel env remove-account <service> [project] [--json]`\n\nUpdate `agent-kernel env --help` and top-level help output in `src/cli.mjs` to document these subcommands without breaking any existing `env` subcommands (`link`, `status`, `push`, `pull`, `watch`, `doctor`, `history`, `restore`, `list`, `unlink`, `purge`).\n\n### 3. Tests: `test/env-vault-accounts.mjs` + `test/smoke.mjs`\nCreate a hermetic test file `test/env-vault-accounts.mjs` (using temporary directories, never touching the user's real home vault) covering:\n1. `set-account` + `get-account` round-trip in both human-readable and `--json` modes.\n2. Updating an existing service email overwrites cleanly (`created: false`).\n3. `list-accounts --json` returns all entries sorted alphabetically by `service`.\n4. `remove-account` removes the entry and subsequent `get-account` exits non-zero.\n5. Invalid service names (e.g. `../bad`, `bad/name`) and malformed emails (e.g. `not-an-email`) fail with non-zero exit and do not write invalid data.\n6. Register `test/env-vault-accounts.mjs` in `test/smoke.mjs` so `npm test` executes it.\n\n## Done means\n- `src/env-vault/accounts.mjs` exists and handles validation, atomic persistence, and CRUD cleanly.\n- `src/env-vault.mjs` and `src/cli.mjs` expose and document `set-account`, `get-account`, `list-accounts`, and `remove-account`.\n- `test/env-vault-accounts.mjs` passes and is wired into `test/smoke.mjs`.\n- `npm run build`, `npm run lint`, `npm run typecheck`, and `npm test` all pass.",
+  "state": "open",
+  "title": "feat(env-vault): add service account email registry (set-account, get-account, list-accounts, remove-account)"
+}
