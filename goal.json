@@ -1,0 +1,20 @@
+{
+  "created_at": "2026-12-09T09:50:56Z",
+  "depends_on": [],
+  "graph": "default",
+  "id": 1,
+  "links": {
+    "issue": 154
+  },
+  "priority": 0,
+  "records": {},
+  "release": 1,
+  "request_key": "gh-issue-154",
+  "schema": 1,
+  "skip": {
+    "approve_design": "requested at creation"
+  },
+  "spec": "docs: add a brief zzzzops automation note to README.md\n\nThis is a lightweight end-to-end verification issue for the `zzzzops` GitHub App.\n\n## Goal\nAdd a brief 2-3 line note at the bottom of `README.md` mentioning that automated issue/PR workflows are powered by `zzzzops`.\n\n## Done means\n- `README.md` contains a short note referencing `zzzzops` at the bottom without breaking existing markdown or tests.\n- Existing repository tests continue to pass.",
+  "state": "open",
+  "title": "docs: add a brief zzzzops automation note to README.md"
+}
