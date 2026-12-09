@@ -8,6 +8,44 @@
   },
   "priority": 0,
   "records": {
+    "adversary_design": {
+      "attempt": 1,
+      "correction_runs": 0,
+      "findings": [],
+      "finished_at": "2026-12-09T10:22:27Z",
+      "fp_parts": {
+        "doc": "v1:blob:e4864bf1916423116379296047c5cc3b024f34e9",
+        "scaffold_needed": "v1:sha256:fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+        "spec": "v1:sha256:7e8cccc0fb30ade28c24d02ca3bb53867ef70e73bf06915459d7941526c7b9fc"
+      },
+      "holder": "ci:adversary_design-c2-0",
+      "input_fp": "v1:sha256:aa725d92b0ffd7e7f6902bbc8939a2957295474380b5591f41768a243752458c",
+      "ok": true,
+      "output": {
+        "decision": "approved",
+        "doc": {
+          "blob": "8b4d7362980dcbc9eeba48a0572e25f4189cbdb8",
+          "path": ".zzzops/reviews/g1/adversary_design-1.md"
+        },
+        "files_changed": [
+          "README.md"
+        ],
+        "findings": [],
+        "metrics": {
+          "completion_tokens": 5629,
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "prompt_tokens": 65717,
+          "tokens_per_sec": 55,
+          "tool_calls": 8,
+          "total_ms": 101817
+        },
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "summary": "Added a brief 2-line \"Automation\" section at the bottom of README.md stating that issue and PR triage workflows are powered by zzzzops. All 56 existing tests pass with no regressions.",
+        "turns": 6
+      },
+      "reason": "new",
+      "status": "done"
+    },
     "design": {
       "attempt": 2,
       "correction_runs": 0,
