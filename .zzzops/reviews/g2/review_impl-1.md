@@ -1,0 +1,7 @@
+Reviewed the env-vault service account email registry implementation (set-account, get-account, list-accounts, remove-account). The implementation code is correct: accounts.mjs validates service names and emails before any write, serializes mutations with withVaultLock, writes atomically with 0600 file / 0700 directory permissions, and throws clear errors for unregistered services; the facade and bin commands are correctly wired; privacy scan is clean; lint, typecheck, and check-privacy all pass.
+
+One blocking issue found and fixed: test/env-vault-accounts.mjs had an incorrect key-sort assertion ('service,updatedAt,email' instead of the alphabetically-sorted 'email,service,updatedAt'), which caused npm test to fail (56 passed, 1 failed). After the fix, all 57 smoke tests pass.
+
+Remaining open findings per the design: (1) docs/COMMAND_REFERENCE.md and docs/ENVIRONMENT_VAULT.md were not updated with the four account commands / account registry section as the design required; (2) no CLI-level test exists for the account commands via agent-kernel-router.mjs env ..., though the design anticipated it. A pre-existing health warning (brace nesting depth 6 at bin/agent-kernel-env-vault.mjs:250, in the watch command) is not introduced by this change and is non-blocking.
+
+Files changed: test/env-vault-accounts.mjs (test assertion fix only; the implementation files src/, dist/, bin/ were already part of the reviewed change).
