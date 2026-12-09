@@ -927,6 +927,225 @@
           }
         }
       }
+    },
+    "fast": {
+      "terminal": [
+        "merge"
+      ],
+      "nodes": {
+        "design": {
+          "description": "Write a concise implementation plan for the issue.",
+          "kind": "agent",
+          "root": false,
+          "capability": "architectural",
+          "prompt": "design.md",
+          "stage": "discovery",
+          "inputs": {
+            "spec": {
+              "from": "goal.spec"
+            }
+          },
+          "outputs": {
+            "summary": "text",
+            "doc": "artifact"
+          },
+          "instructions": [
+            "workflow",
+            "rigor",
+            "communication"
+          ]
+        },
+        "base": {
+          "description": "Establish the base commit on the integration branch.",
+          "kind": "op",
+          "op": "git.base",
+          "workspace": true,
+          "stage": "delivery",
+          "inputs": {
+            "design": {
+              "from": "design.doc",
+              "context": true
+            }
+          },
+          "outputs": {
+            "base_commit": "text",
+            "branch": "text"
+          }
+        },
+        "implement": {
+          "description": "Implement the change and write/update tests in the worktree.",
+          "kind": "agent",
+          "capability": "reasoning",
+          "prompt": "implement.md",
+          "workspace": true,
+          "stage": "delivery",
+          "inputs": {
+            "spec": {
+              "from": "goal.spec"
+            },
+            "doc": {
+              "from": "design.doc"
+            },
+            "base": {
+              "from": "base.base_commit"
+            }
+          },
+          "outputs": {
+            "code": "checkpoint",
+            "summary": "text"
+          },
+          "instructions": [
+            "verification",
+            "security",
+            "code_quality"
+          ]
+        },
+        "run_tests": {
+          "description": "Run policy verification commands and QualityLayer scans.",
+          "kind": "op",
+          "op": "checks.run",
+          "workspace": true,
+          "stage": "delivery",
+          "inputs": {
+            "code": {
+              "from": "implement.code.tree"
+            }
+          },
+          "policy": [
+            "verification.commands",
+            "verification"
+          ],
+          "outputs": {
+            "result": "object"
+          }
+        },
+        "review_impl": {
+          "description": "Focused implementation review for correctness, tests, and security.",
+          "kind": "agent",
+          "capability": "reasoning",
+          "prompt": "review.md",
+          "stage": "delivery",
+          "skippable": false,
+          "review": {
+            "subject": "implement"
+          },
+          "inputs": {
+            "spec": {
+              "from": "goal.spec"
+            },
+            "doc": {
+              "from": "design.doc"
+            },
+            "code": {
+              "from": "implement.code.change"
+            },
+            "checks": {
+              "from": "run_tests.result",
+              "context": true
+            },
+            "base": {
+              "from": "base.base_commit"
+            }
+          },
+          "instructions": [
+            "review",
+            "security",
+            "code_quality"
+          ],
+          "lenses": {
+            "correctness": {
+              "prompt": "lens_correctness.md"
+            },
+            "tests": {
+              "prompt": "lens_tests.md"
+            }
+          }
+        },
+        "integrate": {
+          "description": "Publish the PR branch and verify real GitHub CI mergeability.",
+          "kind": "op",
+          "op": "git.integrate",
+          "workspace": true,
+          "stage": "delivery",
+          "inputs": {
+            "code": {
+              "from": "implement.code.tree"
+            },
+            "base": {
+              "from": "base.base_commit"
+            },
+            "review": {
+              "from": "review_impl.summary",
+              "context": true
+            },
+            "summary": {
+              "from": "design.summary",
+              "context": true
+            },
+            "checks": {
+              "from": "run_tests.result",
+              "context": true
+            }
+          },
+          "policy": [
+            "verification.required_ci"
+          ],
+          "outputs": {
+            "pr": "object",
+            "ci": "object"
+          }
+        },
+        "approve_merge": {
+          "description": "The human decides to merge.",
+          "kind": "human",
+          "prompt": "approve_merge.md",
+          "stage": "delivery",
+          "skippable": false,
+          "review": {
+            "subject": "implement"
+          },
+          "inputs": {
+            "code": {
+              "from": "implement.code.change"
+            },
+            "summary": {
+              "from": "implement.summary",
+              "context": true
+            },
+            "review": {
+              "from": "review_impl.summary",
+              "context": true
+            },
+            "checks": {
+              "from": "run_tests.result",
+              "context": true
+            },
+            "pr": {
+              "from": "integrate.pr",
+              "context": true
+            }
+          }
+        },
+        "merge": {
+          "description": "Merge the PR once approved by a human maintainer.",
+          "kind": "op",
+          "op": "github.merge",
+          "stage": "delivery",
+          "release_gate": true,
+          "inputs": {
+            "pr": {
+              "from": "integrate.pr"
+            },
+            "approval": {
+              "from": "approve_merge.summary",
+              "context": true
+            }
+          },
+          "outputs": {
+            "commit": "text"
+          }
+        }
+      }
     }
   }
 }
