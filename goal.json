@@ -99,6 +99,47 @@
       "reason": "new",
       "status": "done"
     },
+    "integrate": {
+      "attempt": 1,
+      "findings": [
+        {
+          "id": "integrate:1:ci_failed",
+          "note": null,
+          "response": null,
+          "rounds": 1,
+          "status": "open",
+          "target": "implement",
+          "target_attempt": null,
+          "target_fp": null,
+          "text": "GitHub CI checks failed: Quality and package gates",
+          "upheld": false
+        }
+      ],
+      "finished_at": "2026-12-09T14:45:54Z",
+      "fp_parts": {
+        "base": "v1:sha256:5124fc24b5af2bb06e0de958017c033d93df89dd7c93d3a23d19b34ea1933ce2",
+        "code": "v1:sha256:6851b56f3faeee450ca2f78f0cd1dd6dba0804abb80d022e290c55814ffc3bc6"
+      },
+      "holder": "ci:op-c6-0",
+      "input_fp": "v1:sha256:fb9b56d2f757801cab9862654324c170d4a2c317700b2d11686ad863eb8178ab",
+      "ok": false,
+      "output": {
+        "ci": {
+          "passed": false,
+          "ready": false,
+          "required": []
+        },
+        "pr": {
+          "base_branch": "master",
+          "head_branch": "zzzops/pr/g2",
+          "head_sha": "54b0308fecc66307f278ff31beec2edea1970159",
+          "number": 157,
+          "url": "https://github.com/imMamdouhaboammar/agent-kernel/pull/157"
+        }
+      },
+      "reason": "new",
+      "status": "done"
+    },
     "review_impl": {
       "attempt": 1,
       "correction_runs": 0,
