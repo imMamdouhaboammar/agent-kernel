@@ -46,6 +46,27 @@
       "reason": "new",
       "status": "done"
     },
+    "base": {
+      "attempt": 1,
+      "findings": [],
+      "finished_at": "2026-12-09T10:24:50Z",
+      "fp_parts": {
+        "heads": "v1:sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "merges": "v1:sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "holder": "ci:op-c4-0",
+      "input_fp": "v1:sha256:4fdbc7bdd75201f5afc1775c2c338478259fac7cf283014f117214efd2eafd5b",
+      "ok": true,
+      "output": {
+        "base_commit": "ddaa0b552914c9644b6622fee29069f569be0f43",
+        "branch": "main",
+        "replay_map": {},
+        "replay_pos": {},
+        "stack": []
+      },
+      "reason": "new",
+      "status": "done"
+    },
     "design": {
       "attempt": 2,
       "correction_runs": 0,
