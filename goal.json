@@ -211,6 +211,47 @@
       "reason": "new",
       "status": "done"
     },
+    "review_impl": {
+      "attempt": 1,
+      "correction_runs": 0,
+      "findings": [],
+      "finished_at": "2026-12-09T10:34:51Z",
+      "fp_parts": {
+        "base": "v1:sha256:eeb76a80506e83f1dd6c0142b38132c7415870b99d8c16b417f7867441e69768",
+        "code": "v1:sha256:3d2fc59baf2f02c827ae30acaf71034c97d98f25bbaacd2b32b0545802c28f91",
+        "doc": "v1:blob:e4864bf1916423116379296047c5cc3b024f34e9",
+        "tests": "v1:sha256:bde38503324fd0059d5c2d353dbd4e33e7fd2fdd1640c0fea34e17e7399e9d12"
+      },
+      "holder": "ci:review_impl-c9-0",
+      "input_fp": "v1:sha256:1263c744f129e3cbcf6f5455f7fd0241ff5beb4a5f5eea5e605f510fdc81d15e",
+      "ok": true,
+      "output": {
+        "decision": "approved",
+        "doc": {
+          "blob": "e68798ef24c806fad6bc224efe2c49627cccb335",
+          "path": ".zzzops/reviews/g1/review_impl-1.md"
+        },
+        "files_changed": [
+          "README.md",
+          "test/readme-automation.mjs",
+          "test/smoke.mjs"
+        ],
+        "findings": [],
+        "metrics": {
+          "completion_tokens": 2576,
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "prompt_tokens": 110406,
+          "tokens_per_sec": 21,
+          "tool_calls": 17,
+          "total_ms": 123730
+        },
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "summary": "Reviewed the zzzzops automation README note (goal 1, attempt 1). All lenses pass: the README.md \"Automation\" section exists before the final \"License\" section, names zzzzops, links to ./.github/workflows/zzzzops.yml, and docs:check passes. The readme-automation test enforces all 6 design invariants and passes; full smoke suite is 57 passed, 0 failed. No findings; approving.",
+        "turns": 9
+      },
+      "reason": "new",
+      "status": "done"
+    },
     "review_tests": {
       "attempt": 1,
       "correction_runs": 0,
