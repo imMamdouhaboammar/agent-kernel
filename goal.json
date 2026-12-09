@@ -184,7 +184,7 @@
       },
       "holder": "ci:implement-c1-0",
       "input_fp": "v1:sha256:f7e767a248ec2246f4c3f08a7084276d3433faf8d728c2099fddd3d157e6039b",
-      "ok": true,
+      "ok": false,
       "output": {
         "code": {
           "base": "ddaa0b552914c9644b6622fee29069f569be0f43",
@@ -212,6 +212,7 @@
         "turns": 24
       },
       "reason": "not_ok",
+      "reopened_note": "CI command: /zzzzops retry",
       "status": "done"
     },
     "review_design": {
