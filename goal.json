@@ -325,19 +325,19 @@
       "status": "done"
     },
     "run_tests": {
-      "attempt": 1,
+      "attempt": 2,
       "findings": [],
-      "finished_at": "2026-12-09T10:32:40Z",
+      "finished_at": "2026-12-09T10:59:25Z",
       "fp_parts": {
-        "code": "v1:sha256:1cf7d4e751bb828e9a668019fcd3a44b7404956e3bdb946e19918cded6a1afef",
+        "code": "v1:sha256:687c63802cedd31761adba69034b28341625ed24725bd2b9f185531ec5b2a91c",
         "commands": "v1:sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
       },
-      "holder": "ci:op-c8-0",
-      "input_fp": "v1:sha256:8d3b76a9536efa921299b696abca7134b4e3aa989170c09c377a04d8cd98ff3e",
+      "holder": "ci:op-c2-0",
+      "input_fp": "v1:sha256:5622f7089a74ac69b81eae47c4cf33ac60d12a4b450d94c44f7b176bcf3c7be3",
       "ok": true,
       "output": {
         "result": {
-          "code_tree": "772ef98c3175a30531727381db314ba1e5550612",
+          "code_tree": "d8f726ffb93de72e48652521f69b4fb049ec2aa4",
           "commands": [],
           "commands_passed": true,
           "passed": true,
@@ -345,11 +345,9 @@
             "all_checked": false,
             "blocking_findings": 0,
             "changed_files": [
-              "README.md",
-              "test/readme-automation.mjs",
-              "test/smoke.mjs"
+              "README.md"
             ],
-            "code_tree": "772ef98c3175a30531727381db314ba1e5550612",
+            "code_tree": "d8f726ffb93de72e48652521f69b4fb049ec2aa4",
             "elapsed_ms": 2,
             "passed": true,
             "root": "/home/runner/work/agent-kernel/agent-kernel/.zzzops/worktrees/g1",
@@ -360,7 +358,7 @@
                 "kind": "secrets",
                 "name": "Builtin Secrets",
                 "not_checked": [],
-                "scanned": 3,
+                "scanned": 1,
                 "scanner": "builtin-secrets",
                 "state": "clean",
                 "version": "0.2.0"
@@ -391,28 +389,23 @@
                 "elapsed_ms": 0,
                 "findings": [],
                 "kind": "code",
-                "name": "opengrep",
-                "not_checked": [
-                  {
-                    "path": null,
-                    "reason": "opengrep binary not installed"
-                  }
-                ],
+                "name": "code",
+                "not_checked": [],
                 "scanned": 0,
                 "scanner": "opengrep",
-                "state": "not_checked",
-                "version": "missing"
+                "state": "not_needed",
+                "version": "n/a"
               },
               {
-                "elapsed_ms": 1,
+                "elapsed_ms": 0,
                 "findings": [],
                 "kind": "health",
-                "name": "Builtin Code Health",
+                "name": "health",
                 "not_checked": [],
-                "scanned": 2,
-                "scanner": "builtin-health",
-                "state": "clean",
-                "version": "0.2.0"
+                "scanned": 0,
+                "scanner": "qlty",
+                "state": "not_needed",
+                "version": "n/a"
               },
               {
                 "elapsed_ms": 0,
@@ -434,13 +427,13 @@
             "total_findings": 0
           },
           "quality_passed": true,
-          "receipt_sha256": "2191a8c1a2f187314d33d358f459a49845ecbbac305c372e9ced8a99a16605a5",
+          "receipt_sha256": "058141635b6c74add42c973762122bf980e79fbd524c707b22185dddc9a93fcf",
           "test_cost": {
             "total_ms": 12
           }
         }
       },
-      "reason": "new",
+      "reason": "stale",
       "status": "done"
     },
     "test_design": {
