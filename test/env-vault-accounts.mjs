@@ -98,7 +98,7 @@ export async function run() {
     // No secret values appear in returned data (emails only by design)
     const record = vault.getServiceAccount('supabase');
     assert.equal(record.email, 'deploy@example.com');
-    assert.equal(Object.keys(record).sort().join(','), 'service,updatedAt,email');
+    assert.equal(Object.keys(record).sort().join(','), 'email,service,updatedAt');
   } finally {
     restoreKernelHome(previous);
     fs.rmSync(homeDir, { recursive: true, force: true });
