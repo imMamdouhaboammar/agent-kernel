@@ -98,6 +98,141 @@
       },
       "reason": "new",
       "status": "done"
+    },
+    "run_tests": {
+      "attempt": 1,
+      "findings": [],
+      "finished_at": "2026-12-09T14:40:20Z",
+      "fp_parts": {
+        "code": "v1:sha256:6851b56f3faeee450ca2f78f0cd1dd6dba0804abb80d022e290c55814ffc3bc6"
+      },
+      "holder": "ci:op-c4-0",
+      "input_fp": "v1:sha256:01b6447c76e175994c3e22f7e152448e8a05a525cb5e2ced2add816b116ffdf3",
+      "ok": true,
+      "output": {
+        "result": {
+          "code_tree": "6275fac37e2b4065f2834a71d0a021dd533e3087",
+          "commands": [],
+          "commands_passed": true,
+          "passed": true,
+          "quality": {
+            "all_checked": false,
+            "blocking_findings": 0,
+            "changed_files": [
+              "bin/agent-kernel-env-vault.mjs",
+              "dist/env-vault.mjs",
+              "dist/env-vault/accounts.mjs",
+              "src/env-vault.mjs",
+              "src/env-vault/accounts.mjs",
+              "test/env-vault-accounts.mjs",
+              "test/smoke.mjs"
+            ],
+            "code_tree": "6275fac37e2b4065f2834a71d0a021dd533e3087",
+            "elapsed_ms": 2,
+            "passed": true,
+            "root": "/home/runner/work/agent-kernel/agent-kernel/.zzzops/worktrees/g2",
+            "scans": [
+              {
+                "elapsed_ms": 2,
+                "findings": [],
+                "kind": "secrets",
+                "name": "Builtin Secrets",
+                "not_checked": [],
+                "scanned": 7,
+                "scanner": "builtin-secrets",
+                "state": "clean",
+                "version": "0.2.0"
+              },
+              {
+                "elapsed_ms": 0,
+                "findings": [],
+                "kind": "dependencies",
+                "name": "dependencies",
+                "not_checked": [],
+                "scanned": 0,
+                "scanner": "osv-scanner",
+                "state": "not_needed",
+                "version": "n/a"
+              },
+              {
+                "elapsed_ms": 0,
+                "findings": [],
+                "kind": "workflows",
+                "name": "workflows",
+                "not_checked": [],
+                "scanned": 0,
+                "scanner": "zizmor",
+                "state": "not_needed",
+                "version": "n/a"
+              },
+              {
+                "elapsed_ms": 0,
+                "findings": [],
+                "kind": "code",
+                "name": "opengrep",
+                "not_checked": [
+                  {
+                    "path": null,
+                    "reason": "opengrep binary not installed"
+                  }
+                ],
+                "scanned": 0,
+                "scanner": "opengrep",
+                "state": "not_checked",
+                "version": "missing"
+              },
+              {
+                "elapsed_ms": 1,
+                "findings": [
+                  {
+                    "blocking": false,
+                    "end_line": 250,
+                    "id": "builtin-health:health:1",
+                    "kind": "health",
+                    "line": 250,
+                    "message": "Brace nesting depth 6 exceeds 5",
+                    "path": "bin/agent-kernel-env-vault.mjs",
+                    "rule": "deep-nesting",
+                    "scanner": "builtin-health",
+                    "severity": "warning"
+                  }
+                ],
+                "kind": "health",
+                "name": "Builtin Code Health",
+                "not_checked": [],
+                "scanned": 7,
+                "scanner": "builtin-health",
+                "state": "findings",
+                "version": "0.2.0"
+              },
+              {
+                "elapsed_ms": 0,
+                "findings": [],
+                "kind": "review",
+                "name": "openreview",
+                "not_checked": [
+                  {
+                    "path": null,
+                    "reason": "openreview binary not installed"
+                  }
+                ],
+                "scanned": 0,
+                "scanner": "openreview",
+                "state": "not_checked",
+                "version": "missing"
+              }
+            ],
+            "total_findings": 1
+          },
+          "quality_passed": true,
+          "receipt_sha256": "061e0e07674d0d4d7f3644a34f6b1cd6955ffbfc9d7aec1ad7b3172b8679559f",
+          "test_cost": {
+            "total_ms": 11
+          }
+        }
+      },
+      "reason": "new",
+      "status": "done"
     }
   },
   "release": 1,
