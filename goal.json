@@ -7,7 +7,41 @@
     "issue": 155
   },
   "priority": 0,
-  "records": {},
+  "records": {
+    "design": {
+      "attempt": 1,
+      "correction_runs": 0,
+      "findings": [],
+      "finished_at": "2026-12-09T14:32:20Z",
+      "fp_parts": {
+        "spec": "v1:sha256:9ffc09514a8b8007d6d7ec56c5b7ed7997558b7c56c19f819266712d1c6b9e91"
+      },
+      "holder": "ci:design-c1-0",
+      "input_fp": "v1:sha256:86707686f89d698028200b7ef635d1b4fc37e35ee6aeb10d948fa90e0e8d8bb9",
+      "ok": true,
+      "output": {
+        "doc": {
+          "blob": "e583a183500fb47e4b07829c812f0edefe5ea3a9",
+          "path": ".zzzops/reviews/g2/design-1.md"
+        },
+        "files_changed": [],
+        "metrics": {
+          "completion_tokens": 22533,
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "prompt_tokens": 1065611,
+          "provider": "nvidia",
+          "tokens_per_sec": 91,
+          "tool_calls": 47,
+          "total_ms": 248070
+        },
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "summary": "Wrote the design artifact for goal 2 (feat(env-vault): service account email registry). The design proposes a global, local-first service account email registry under ${AGENT_KERNEL_HOME}/vault/env/accounts.json with four commands (set-account, get-account, list-accounts, remove-account) routed through the existing agent-kernel env helper. It covers the outcome, approach and rejected alternatives (global vs per-vault registry, storage location, CLI argument style, validation, concurrency), the interfaces and data that change (new src/env-vault/accounts.mjs module, facade exports, CLI contract, JSON data shape, docs, tests), risks and mitigations, a test plan (module-level + CLI-level, registered in test/smoke.mjs), out-of-scope items, and open assumptions flagged for owner confirmation since the spec was truncated. No repository files were modified; the artifact was written to /tmp/.tmppbFyme/artifact.md.",
+        "turns": 23
+      },
+      "reason": "new",
+      "status": "done"
+    }
+  },
   "release": 1,
   "request_key": "gh-issue-155",
   "schema": 1,
