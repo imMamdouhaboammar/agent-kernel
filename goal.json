@@ -138,34 +138,34 @@
       "status": "done"
     },
     "filter_impl": {
-      "attempt": 3,
+      "attempt": 4,
       "correction_runs": 0,
       "findings": [],
-      "finished_at": "2026-12-09T11:14:25Z",
+      "finished_at": "2026-12-09T11:21:17Z",
       "fp_parts": {
-        "code": "v1:sha256:16a2c47ff7d1ac2fbe836fccdba1a3019deb7474da1aa7339c17e33cddb108d8",
+        "code": "v1:sha256:ce370109aeb6f63626bbd332791a37d7459ed85aa2222d0b272e16067fbd1b1e",
         "doc": "v1:blob:e4864bf1916423116379296047c5cc3b024f34e9",
-        "review": "v1:sha256:88e3dcac5ec5272d1484ed8134c575e0b9280ee357b7b22a673b8a83cad3d1dc"
+        "review": "v1:sha256:5284fdda1bf64410790047fa32f21df133b788699204352357bd5b0941807e03"
       },
-      "holder": "ci:filter_impl-c4-0",
-      "input_fp": "v1:sha256:cb53a8204a878c21cb3a8b94fe59372a81824ff5c5d716dbfcb349a569fe74ba",
+      "holder": "ci:filter_impl-c9-0",
+      "input_fp": "v1:sha256:3d06acf81a520471c250a86fd3909a4f8f4335f7b0eeca0ecb61c84cd3da676b",
       "ok": true,
       "output": {
         "doc": {
-          "blob": "24203e20ddcb48c22022e8d0b2a985953e115a00",
-          "path": ".zzzops/reviews/g1/filter_impl-3.md"
+          "blob": "18f6e61e2827cbc536f21ccb5f804887c273531f",
+          "path": ".zzzops/reviews/g1/filter_impl-4.md"
         },
         "files_changed": [],
         "metrics": {
-          "completion_tokens": 2217,
+          "completion_tokens": 3158,
           "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-          "prompt_tokens": 20895,
-          "tokens_per_sec": 108,
-          "tool_calls": 10,
-          "total_ms": 20544
+          "prompt_tokens": 57164,
+          "tokens_per_sec": 96,
+          "tool_calls": 12,
+          "total_ms": 32787
         },
         "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "summary": "Lens verdicts: all five lenses (compliance, correctness, craft, missing, tests) reported no blocking findings; quality scan passed with 0 findings; docs-only change with no tests needed; overall review verdict Approved. What reopens the work: only a finding a lens marked material would reopen it; no material findings exist, so nothing reopens the work. Notes: 0. verdicts is empty because there are no open candidates/findings to filter.",
+        "summary": "Filter complete for goal 1 attempt 4 (docs: zzzzops automation note in README.md). The implementation review found no findings across the compliance, correctness, craft, missing, and tests lenses, and no lens marked anything material. I verified the review's claims against .github/workflows/zzzzops.yml, .zzzops/POLICY.json, and .zzzops/workflow.json — triggers, .zzzops lifecycle, config files, zzzzzops[bot] ignore, ubuntu-latest, and 120-minute timeout are all accurate, and the Automation section is correctly placed between \"Development and verification\" and \"License\". With no candidates/notes, there is nothing to keep, nothing reopens the work, and there are 0 notes. verdicts is empty.",
         "turns": 6,
         "verdicts": {}
       },
