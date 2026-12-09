@@ -7,7 +7,41 @@
     "issue": 154
   },
   "priority": 0,
-  "records": {},
+  "records": {
+    "design": {
+      "attempt": 2,
+      "correction_runs": 0,
+      "findings": [],
+      "finished_at": "2026-12-09T10:08:53Z",
+      "fp_parts": {
+        "dep_designs": "v1:sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "spec": "v1:sha256:7e8cccc0fb30ade28c24d02ca3bb53867ef70e73bf06915459d7941526c7b9fc"
+      },
+      "holder": "ci:design-c1-0",
+      "input_fp": "v1:sha256:416ff5fbfa5bc522559313f469ff2cc182b13bedbcb783db9b02c52425ba60e9",
+      "ok": true,
+      "output": {
+        "doc": {
+          "blob": "e4864bf1916423116379296047c5cc3b024f34e9",
+          "path": ".zzzops/reviews/g1/design-2.md"
+        },
+        "files_changed": [],
+        "metrics": {
+          "completion_tokens": 6448,
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "prompt_tokens": 152280,
+          "tokens_per_sec": 51,
+          "tool_calls": 19,
+          "total_ms": 125986
+        },
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "summary": "Designed the zzzzops automation note for README.md (goal 1, design node). The design adds a brief 2–3 line \"Automation\" section at the bottom of README.md, immediately before the existing ## License section, stating that issue/PR workflows are powered by zzzzops and linking to the existing ./.github/workflows/zzzzops.yml (added in ddaa0b5). It records rejected alternatives (AGENTS.md/docs placement, badge, post-License placement, external-only link), the single changed file (README.md only), risks (broken local link mitigated by linking to an existing file; check-doc-contracts agent-write assertion avoided), the test plan (npm run docs:check + npm test, both verified passing at baseline: 36 links resolve, 56 tests pass), out-of-scope items, and no owner decisions (all choices are contained within this goal). No repository files were modified in this design phase.",
+        "turns": 9
+      },
+      "reason": "new",
+      "status": "done"
+    }
+  },
   "release": 1,
   "request_key": "gh-issue-154",
   "schema": 1,
