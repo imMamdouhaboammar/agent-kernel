@@ -323,19 +323,19 @@
       "status": "done"
     },
     "run_tests": {
-      "attempt": 2,
+      "attempt": 3,
       "findings": [],
-      "finished_at": "2026-12-09T10:59:25Z",
+      "finished_at": "2026-12-09T11:13:09Z",
       "fp_parts": {
-        "code": "v1:sha256:687c63802cedd31761adba69034b28341625ed24725bd2b9f185531ec5b2a91c",
+        "code": "v1:sha256:f6e73be88c67e7541eb90d9aed924e2870cde655eadc8271a0383f01eb4265b6",
         "commands": "v1:sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
       },
       "holder": "ci:op-c2-0",
-      "input_fp": "v1:sha256:5622f7089a74ac69b81eae47c4cf33ac60d12a4b450d94c44f7b176bcf3c7be3",
+      "input_fp": "v1:sha256:9902e736cad38086c92cd0b95319c4f9d202d8c435682c0771861b5f6958f096",
       "ok": true,
       "output": {
         "result": {
-          "code_tree": "d8f726ffb93de72e48652521f69b4fb049ec2aa4",
+          "code_tree": "e03cfac7ff61098f4fdb9ae96b54419102d3020e",
           "commands": [],
           "commands_passed": true,
           "passed": true,
@@ -345,7 +345,7 @@
             "changed_files": [
               "README.md"
             ],
-            "code_tree": "d8f726ffb93de72e48652521f69b4fb049ec2aa4",
+            "code_tree": "e03cfac7ff61098f4fdb9ae96b54419102d3020e",
             "elapsed_ms": 2,
             "passed": true,
             "root": "/home/runner/work/agent-kernel/agent-kernel/.zzzops/worktrees/g1",
@@ -425,9 +425,9 @@
             "total_findings": 0
           },
           "quality_passed": true,
-          "receipt_sha256": "058141635b6c74add42c973762122bf980e79fbd524c707b22185dddc9a93fcf",
+          "receipt_sha256": "2a534f189687fa040126466ec5865477f3e71c5b2b42155f7c64d47bd73a05a5",
           "test_cost": {
-            "total_ms": 12
+            "total_ms": 14
           }
         }
       },
