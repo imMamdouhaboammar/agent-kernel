@@ -313,6 +313,58 @@ Purge removes stored data for the exact resolved project identity
 
 The command refuses to run without `--yes`
 
+## Account registry
+
+The Environment Vault also keeps a small, global registry of service account emails used to link third-party services (Supabase, Fly.io, Cloudflare, Stripe, GitHub App, Resend, and others) to a project. The registry is scoped to the service name, not to a project, so the same service account email can be reused across every project on the machine.
+
+It lives under the Agent Kernel home:
+
+```text
+${AGENT_KERNEL_HOME:-~/.agent-kernel}/vault/env/accounts.json
+```
+
+The registry stores emails only — never tokens, passwords, private keys, or service-account files. It is not a secret store and is not encrypted at rest beyond OS file permissions.
+
+### Set an account
+
+```bash
+agent-kernel env set-account supabase ops@example.com
+agent-kernel env set-account supabase --email ops@example.com
+```
+
+The email can be passed positionally or with `--email`. Service names must be lowercase alphanumeric with optional dots, dashes, and underscores (for example `supabase`, `fly`, `cloudflare`). Setting an account overwrites any existing email for that service.
+
+### Get an account
+
+```bash
+agent-kernel env get-account supabase
+agent-kernel env get-account supabase --json
+```
+
+Returns the stored email, or fails with a clear message and a nonzero exit when no account is registered for the service.
+
+### List accounts
+
+```bash
+agent-kernel env list-accounts
+agent-kernel env list-accounts --json
+```
+
+Lists every registered service and its email without secret content.
+
+### Remove an account
+
+```bash
+agent-kernel env remove-account supabase
+agent-kernel env remove-account supabase --json
+```
+
+Removes the registration for a service, or fails when none is registered.
+
+### Storage safety
+
+The `vault/env/` directory uses `0700` on POSIX systems and `accounts.json` uses `0600`. Writes are atomic (temp file, fsync, owner-only permissions, rename, directory fsync) and serialized with the vault lock so concurrent writers cannot corrupt the registry.
+
 ## Automatic session behavior
 
 Agent Kernel hooks use the same vault engine
