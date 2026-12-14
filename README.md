@@ -53,10 +53,9 @@ Install once and give Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Antigrav
   </table>
   <p><strong>Daily build pulse</strong></p>
   <ul>
-      <li>1 commit landed: chore(zzzzops): add fast graph to .zzzops/workflow.json.</li>
-      <li>5 pull requests updated, led by #157: feat(env-vault): add service account email registry (set-account, get-account, list-account….</li>
-      <li>2 issues changed, including #155: feat(env-vault): add service account email registry (set-account, get-account, list-account….</li>
-      <li>Daily summary covers 8 public activity items from the last 7 days.</li>
+      <li>2 pull requests updated, led by #158: chore(deps): bump the github-actions group across 1 directory with 4 updates.</li>
+      <li>Daily summary covers 2 public activity items from the last 1 day.</li>
+      <li>Documentation and project status remain aligned with the repository’s current public state.</li>
   </ul>
 </details>
 <!-- project-story:end -->
