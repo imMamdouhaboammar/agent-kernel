@@ -63,6 +63,7 @@ import { run as runPolicy } from './policy.mjs';
 import { run as runEnvVault } from './env-vault.mjs';
 import { run as runEnvVaultFreshClone } from './env-vault-fresh-clone.mjs';
 import { run as runEnvVaultTransactionCli } from './env-vault-transaction-cli.mjs';
+import { run as runEnvVaultAccounts } from './env-vault-accounts.mjs';
 import { run as runSkillsEngine } from './skills-engine.mjs';
 import { run as runSelfEvolveEngine } from './self-evolve-engine.mjs';
 import { run as runDocLinks } from './doc-links.mjs';
@@ -210,6 +211,7 @@ const tests = [
   ['env-vault', runEnvVault, 'env-vault.mjs'],
   ['env-vault-fresh-clone', runEnvVaultFreshClone, 'env-vault-fresh-clone.mjs'],
   ['env-vault-transaction-cli', runEnvVaultTransactionCli, 'env-vault-transaction-cli.mjs'],
+  ['env-vault-accounts', runEnvVaultAccounts, 'env-vault-accounts.mjs'],
   ['skills-engine', runSkillsEngine, 'skills-engine.mjs'],
   ['self-evolve-engine', runSelfEvolveEngine, 'self-evolve-engine.mjs'],
   ['doc-links', runDocLinks, 'doc-links.mjs'],

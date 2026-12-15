@@ -183,6 +183,7 @@ agent-kernel env ...
        -> storage.mjs
        -> engine.mjs
        -> watcher.mjs
+       -> accounts.mjs
 ```
 
 Responsibilities
@@ -193,6 +194,7 @@ Responsibilities
 - `manifest.mjs` validates manifest version 2, normalized paths, hashes, revisions, and linked or detached paths
 - `engine.mjs` implements link, push, pull, status, revisions, doctor, unlink, purge, and legacy migration
 - `watcher.mjs` watches selected parent directories, debounces changes, and reconciles periodically
+- `accounts.mjs` implements the global service account email registry (set, get, list, remove) under `vault/env/accounts.json`
 - `src/env-vault.mjs` is the stable public facade imported by the command and existing hooks
 
 Vault invariants
@@ -288,7 +290,7 @@ General shell execution and arbitrary batch names are rejected
 | ContextFS | `context tree/read/find/used/commit` | virtual projection over existing stores; project identity from `source/projects/projects.json`; used evidence in session JSONL; commit metadata in session runtime; durable candidates in pending inbox only |
 | Episodes | `episode add/sync/search/show/stats/reindex` | `episodes/archive/*.json`, `episodes/index.json` |
 | Failure Lessons | `failure capture/learn/list/search/show/propose/promote/validate` | `source/failures/failure-lessons.json` |
-| Environment Vault | `env link/status/push/pull/watch/doctor/history/restore/list/unlink/purge` | `vault/env/<sha256>/manifest.json`, current files, revisions, and project backups |
+| Environment Vault | `env link/status/push/pull/watch/doctor/history/restore/list/unlink/purge` and `env set-account/get-account/list-accounts/remove-account` | `vault/env/<sha256>/manifest.json`, current files, revisions, project backups, and `vault/env/accounts.json` |
 | Retention and portability | `retention status/prune`, `session compact`, `export`, `import`, `view`, `report` | managed local JSON and JSONL state plus explicit export files |
 | Static inspection | `dashboard` | read-only projections of known local stores |
 | Trusted updates | `update status/check/enable/disable/channel/trust/revoke/apply` | update config, cache, and audit |

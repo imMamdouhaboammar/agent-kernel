@@ -11,7 +11,11 @@ import {
   vaultRestoreRevision,
   vaultSyncProject,
   vaultUnlinkProject,
-  watchVaultProject
+  watchVaultProject,
+  setServiceAccount,
+  getServiceAccount,
+  listServiceAccounts,
+  removeServiceAccount
 } from '../dist/env-vault.mjs';
 
 const VALUE_FLAGS = new Set([
@@ -53,7 +57,7 @@ function parseFlags(argv) {
 }
 
 function usage() {
-  process.stdout.write(`Project Environment Vault\n\nCommands:\n  agent-kernel env link [project] [--include path] [--exclude pattern] [--allow-empty]\n  agent-kernel env status [project] [--json]\n  agent-kernel env push [project] [--file path] [--prune] [--dry-run]\n  agent-kernel env pull [project] [--file path] [--force] [--no-backup] [--dry-run]\n  agent-kernel env watch [project] [--interval seconds]\n  agent-kernel env doctor [project] [--repair-permissions] [--migrate]\n  agent-kernel env history [project] [--file path]\n  agent-kernel env restore [project] --file path --revision id [--force]\n  agent-kernel env list\n  agent-kernel env unlink [project]\n  agent-kernel env purge [project] --yes\n\nCommon flags:\n  --json\n  --allow-path-identity\n  --max-bytes number\n`);
+  process.stdout.write(`Project Environment Vault\n\nCommands:\n  agent-kernel env link [project] [--include path] [--exclude pattern] [--allow-empty]\n  agent-kernel env status [project] [--json]\n  agent-kernel env push [project] [--file path] [--prune] [--dry-run]\n  agent-kernel env pull [project] [--file path] [--force] [--no-backup] [--dry-run]\n  agent-kernel env watch [project] [--interval seconds]\n  agent-kernel env doctor [project] [--repair-permissions] [--migrate]\n  agent-kernel env history [project] [--file path]\n  agent-kernel env restore [project] --file path --revision id [--force]\n  agent-kernel env list\n  agent-kernel env unlink [project]\n  agent-kernel env purge [project] --yes\n  agent-kernel env set-account <service> [--email <email>] [--json]\n  agent-kernel env get-account <service> [--json]\n  agent-kernel env list-accounts [--json]\n  agent-kernel env remove-account <service> [--json]\n\nCommon flags:\n  --json\n  --allow-path-identity\n  --max-bytes number\n`);
 }
 
 function optionsFrom(flags) {
@@ -258,6 +262,43 @@ function main() {
     };
     process.once('SIGINT', close);
     process.once('SIGTERM', close);
+    return;
+  }
+
+  if (command === 'set-account') {
+    const service = flags._[1];
+    const email = flags._[2] || flags.email;
+    if (!service) throw new Error('Service name is required: agent-kernel env set-account <service> [--email <email>]');
+    if (!email) throw new Error('Email is required: agent-kernel env set-account <service> --email <email>');
+    const result = setServiceAccount(service, email);
+    if (flags.json) outputJson({ ok: true, service: result.service, email: result.email, updatedAt: result.updatedAt });
+    else process.stdout.write(`Service account for ${result.service} set: ${result.email}\n`);
+    return;
+  }
+
+  if (command === 'get-account') {
+    const service = flags._[1];
+    if (!service) throw new Error('Service name is required: agent-kernel env get-account <service>');
+    const result = getServiceAccount(service);
+    if (flags.json) outputJson({ service: result.service, email: result.email, updatedAt: result.updatedAt });
+    else process.stdout.write(`${result.email}\n`);
+    return;
+  }
+
+  if (command === 'list-accounts') {
+    const result = listServiceAccounts();
+    if (flags.json) outputJson(result);
+    else if (!result.length) process.stdout.write('No service accounts registered\n');
+    else for (const item of result) process.stdout.write(`${item.service}  ${item.email}\n`);
+    return;
+  }
+
+  if (command === 'remove-account') {
+    const service = flags._[1];
+    if (!service) throw new Error('Service name is required: agent-kernel env remove-account <service>');
+    const result = removeServiceAccount(service);
+    if (flags.json) outputJson({ ok: true, service: result.service });
+    else process.stdout.write(`Removed service account for ${result.service}\n`);
     return;
   }
 
