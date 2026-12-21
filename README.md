@@ -53,8 +53,8 @@ Install once and give Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Antigrav
   </table>
   <p><strong>Daily build pulse</strong></p>
   <ul>
-      <li>2 pull requests updated, led by #158: chore(deps): bump the github-actions group across 1 directory with 4 updates.</li>
-      <li>Daily summary covers 2 public activity items from the last 7 days.</li>
+      <li>3 pull requests updated, led by #160: chore(deps): bump the github-actions group across 1 directory with 5 updates.</li>
+      <li>Daily summary covers 3 public activity items from the last 1 day.</li>
       <li>Documentation and project status remain aligned with the repository’s current public state.</li>
   </ul>
 </details>
