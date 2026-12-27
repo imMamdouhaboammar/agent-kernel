@@ -54,6 +54,10 @@ ${AGENT_KERNEL_HOME:-~/.agent-kernel}/vault/env/<full-sha256>/
 | `agent-kernel env list [--json]` | List local Vault identities, health, linked paths, and file names |
 | `agent-kernel env unlink [project]` | Detach the current path while retaining stored files and revisions |
 | `agent-kernel env purge [project] --yes` | Delete stored data for the exact resolved identity |
+| `agent-kernel env set-account <service> [--email <email>] [--json]` | Register or overwrite a service account email in the global registry |
+| `agent-kernel env get-account <service> [--json]` | Return the stored service account email for a service |
+| `agent-kernel env list-accounts [--json]` | List every registered service account email |
+| `agent-kernel env remove-account <service> [--json]` | Remove a registered service account email |
 
 Common link options
 
